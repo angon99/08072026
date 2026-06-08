@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5d2865c5d1d90ccb971e3b7ed20bbd65 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>05/06/2026</span>
+                <span style="font-weight: bold;">9</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>07/06/2026</span>
+                <span style="font-weight: bold;">4</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahuas</span>
+                <span style="font-weight: bold;">4</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Zapotecos</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mayas</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Náhuatl</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Huasteco</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mazahua</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            <div style='color: #666; font-size: 10px; text-align: center;'>... y 4 más</div>
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 05/06/2026 a 07/06/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        13
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_5d2865c5d1d90ccb971e3b7ed20bbd65" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5d2865c5d1d90ccb971e3b7ed20bbd65 = L.map(
+                "map_5d2865c5d1d90ccb971e3b7ed20bbd65",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_69b9aa8ef016890a91adb7cc075ba601 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_69b9aa8ef016890a91adb7cc075ba601.addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+        
+    
+            var feature_group_a09f95689f571f4a83cd96c645f9b854 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_a09f95689f571f4a83cd96c645f9b854.addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+        
+    
+            var feature_group_a99cbfc81dcea48cb154101a5356cebf = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_8da8f4ebe33fa0efe24c69b6b0eeea94 = L.circleMarker(
+                [17.4748351, -98.8411081],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a99cbfc81dcea48cb154101a5356cebf);
+        
+    
+        var popup_50fd65f0771e2611a5679928d9e7cdf1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_67f83feb410550d7833c3e7581f1b50c = $(`<div id="html_67f83feb410550d7833c3e7581f1b50c" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Retienen a funcionarios en el bloqueo a la vía en Tlatlauquitepec para exigir un hospital</strong><br>                 <small><strong>📌Lugar:</strong> Atlixtac, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Náhuatl</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 05/06/2026</small><br>                 <p style="font-size:11px;">                     Pobladores de comunidades de Atlixtac continuaron ayer por segundo día consecutivo el bloqueo a la carretera Chilpancing...                 </p>                 <a href='https://suracapulco.mx/retienen-a-funcionarios-en-el-bloqueo-a-la-via-en-tlatlauquitepec-para-exigir-un-hospital/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_50fd65f0771e2611a5679928d9e7cdf1.setContent(html_67f83feb410550d7833c3e7581f1b50c);
+            
+        
+
+        circle_marker_8da8f4ebe33fa0efe24c69b6b0eeea94.bindPopup(popup_50fd65f0771e2611a5679928d9e7cdf1)
+        ;
+
+        
+    
+    
+            circle_marker_8da8f4ebe33fa0efe24c69b6b0eeea94.bindTooltip(
+                `<div>
+                     Náhuatl - Retienen a funcionarios en el bloqueo a la vía en Tlatlauquitepec para exigir un hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97802b68e5c5acec39299f758ed0bc79 = L.circleMarker(
+                [20.237879, -98.1168017],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a99cbfc81dcea48cb154101a5356cebf);
+        
+    
+        var popup_d93326cc8762c20eccbffd55d17e51a5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e0e7303a65deb415230221ffe5ed572d = $(`<div id="html_e0e7303a65deb415230221ffe5ed572d" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Denuncian explotación a artesanas indígenas en indumentaria de México</strong><br>                 <small><strong>📌Lugar:</strong> Naupan, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 07/06/2026</small><br>                 <p style="font-size:11px;">                     La presentación de la colección de camisetas de la selección de fútbol de México                 </p>                 <a href='https://www.telesurtv.net/explotacion-artesanas-indigenas-mexico/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_d93326cc8762c20eccbffd55d17e51a5.setContent(html_e0e7303a65deb415230221ffe5ed572d);
+            
+        
+
+        circle_marker_97802b68e5c5acec39299f758ed0bc79.bindPopup(popup_d93326cc8762c20eccbffd55d17e51a5)
+        ;
+
+        
+    
+    
+            circle_marker_97802b68e5c5acec39299f758ed0bc79.bindTooltip(
+                `<div>
+                     Nahuas - Denuncian explotación a artesanas indígenas en indumentaria de México
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0259fccde3439523c3a9986595cf3a09 = L.circleMarker(
+                [31.7692821, -106.5173088],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a99cbfc81dcea48cb154101a5356cebf);
+        
+    
+        var popup_9d64771e1b67342421d5e048d63d0ee3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_293612404c402745fa968c004ee160dc = $(`<div id="html_293612404c402745fa968c004ee160dc" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Atiende Instituto Municipal de la Mujer a 15 víctimas de violencia en asentamientos indígenas de Parral</strong><br>                 <small><strong>📌Lugar:</strong> Parral, Chihuahua</small><br>                 <small><strong>👥Pueblo:</strong> Rarámuri</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 07/06/2026</small><br>                 <p style="font-size:11px;">                     Alrededor de 15 mujeres y adolescentes pertenecientes a los asentamientos indígenas de Parral                 </p>                 <a href='https://oem.com.mx/elsoldeparral/local/atiende-instituto-municipal-de-la-mujer-a-15-victimas-de-violencia-en-asentamientos-indigenas-de-parral-30401559' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_9d64771e1b67342421d5e048d63d0ee3.setContent(html_293612404c402745fa968c004ee160dc);
+            
+        
+
+        circle_marker_0259fccde3439523c3a9986595cf3a09.bindPopup(popup_9d64771e1b67342421d5e048d63d0ee3)
+        ;
+
+        
+    
+    
+            circle_marker_0259fccde3439523c3a9986595cf3a09.bindTooltip(
+                `<div>
+                     Rarámuri - Atiende Instituto Municipal de la Mujer a 15 víctimas de violencia en asentamientos indígenas de Parral
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_a99cbfc81dcea48cb154101a5356cebf.addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+        
+    
+            var feature_group_c8fb7b828dbb2373b56b33c88ad0d718 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_c8fb7b828dbb2373b56b33c88ad0d718.addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+        
+    
+            var feature_group_516bdf3ce3bdae55879f8ae3ed64edf9 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_8a376ac5830b1c9ab837a6f3c2d12130 = L.circleMarker(
+                [16.9717161, -92.5192124],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_516bdf3ce3bdae55879f8ae3ed64edf9);
+        
+    
+        var popup_d0d5d6071b09db9e6227ae0256d90414 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fa0eba79d3f7d7fad3605c3b83a6090f = $(`<div id="html_fa0eba79d3f7d7fad3605c3b83a6090f" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>El gobierno de Chiapas nunca ha aplicado la ley para atender a desplazadosJessica Xantomila</strong><br>                 <small><strong>📌Lugar:</strong> Chenalhó, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Tsotsil</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 07/06/2026</small><br>                 <p style="font-size:11px;">                     Mientras que en la región frontera de Chiapas el número de desplazados superó 24 mil, entre enero de 2021 y octubre de 2...                 </p>                 <a href='https://www.jornada.com.mx/2026/06/07/estados/030n1est' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_d0d5d6071b09db9e6227ae0256d90414.setContent(html_fa0eba79d3f7d7fad3605c3b83a6090f);
+            
+        
+
+        circle_marker_8a376ac5830b1c9ab837a6f3c2d12130.bindPopup(popup_d0d5d6071b09db9e6227ae0256d90414)
+        ;
+
+        
+    
+    
+            circle_marker_8a376ac5830b1c9ab837a6f3c2d12130.bindTooltip(
+                `<div>
+                     Tsotsil - El gobierno de Chiapas nunca ha aplicado la ley para atender a desplazadosJessica Xantomila
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_516bdf3ce3bdae55879f8ae3ed64edf9.addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+        
+    
+            var feature_group_8373a61b59fc60db9a9338b1697170f4 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_8373a61b59fc60db9a9338b1697170f4.addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+        
+    
+            var feature_group_0739acd9094739189bc873159f2102f4 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_73165a2bded8502fcf789b428d9f9e28 = L.circleMarker(
+                [16.5716082, -97.1035414],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0739acd9094739189bc873159f2102f4);
+        
+    
+        var popup_1fb0809528543a77c6208e925ff1cd9e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f7fec1b0754ada7275dbf6c5550a26f5 = $(`<div id="html_f7fec1b0754ada7275dbf6c5550a26f5" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Compañía “consentida por la 4T” gana licitación de la presa Mujer Solteca</strong><br>                 <small><strong>📌Lugar:</strong> Villa Sola de Vega, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Zapotecos</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 05/06/2026</small><br>                 <p style="font-size:11px;">                     De entrada, el proyecto ya duplicó su costo, al pasar de 7 mil 775 millones de pesos a 15 mil 944 millones de pesos                 </p>                 <a href='https://www.proceso.com.mx/nacional/2026/6/4/compania-consentida-por-la-4t-gana-licitacion-de-la-presa-mujer-solteca-376426.html' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_1fb0809528543a77c6208e925ff1cd9e.setContent(html_f7fec1b0754ada7275dbf6c5550a26f5);
+            
+        
+
+        circle_marker_73165a2bded8502fcf789b428d9f9e28.bindPopup(popup_1fb0809528543a77c6208e925ff1cd9e)
+        ;
+
+        
+    
+    
+            circle_marker_73165a2bded8502fcf789b428d9f9e28.bindTooltip(
+                `<div>
+                     Zapotecos - Compañía “consentida por la 4T” gana licitación de la presa Mujer Solteca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_581686f7e159ae1de3596e509ed4df0a = L.circleMarker(
+                [18.7257298, -87.7072263],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0739acd9094739189bc873159f2102f4);
+        
+    
+        var popup_625edd99cb70c8342b1841fbc4b68556 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8180e1a1ab4c846e8ec09f4290a73482 = $(`<div id="html_8180e1a1ab4c846e8ec09f4290a73482" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Sheinbaum anuncia decreto para proteger Mahahual y que sólo se permita el ecoturismo</strong><br>                 <small><strong>📌Lugar:</strong> Mahahual, Quintana Roo</small><br>                 <small><strong>👥Pueblo:</strong> Mayas</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 05/06/2026</small><br>                 <p style="font-size:11px;">                     Alicia Bárcena explicó que con esta medida se busca impulsar fortalecer la identidad de la región y convertir a Mahahual                 </p>                 <a href='https://www.sinembargo.mx/4816140/sheinbaum-anuncia-decreto-para-proteger-mahahual-y-que-solo-se-permita-el-ecoturismo/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_625edd99cb70c8342b1841fbc4b68556.setContent(html_8180e1a1ab4c846e8ec09f4290a73482);
+            
+        
+
+        circle_marker_581686f7e159ae1de3596e509ed4df0a.bindPopup(popup_625edd99cb70c8342b1841fbc4b68556)
+        ;
+
+        
+    
+    
+            circle_marker_581686f7e159ae1de3596e509ed4df0a.bindTooltip(
+                `<div>
+                     Mayas - Sheinbaum anuncia decreto para proteger Mahahual y que sólo se permita el ecoturismo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_25b75345b86c5e334b091ad07c021f5e = L.circleMarker(
+                [16.6442103, -94.928635],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0739acd9094739189bc873159f2102f4);
+        
+    
+        var popup_fb0104f422d856e0e64c79b21a756c63 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_db18307e6772ab3994bc65be6bf259d7 = $(`<div id="html_db18307e6772ab3994bc65be6bf259d7" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Exigen pueblos del Istmo de Tehuantepec la cancelación de megaproyecto energético promovido por la empresa Helax Istmo y el gobierno federal</strong><br>                 <small><strong>📌Lugar:</strong> Asunción Ixtaltepec, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Mazahua</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 05/06/2026</small><br>                 <p style="font-size:11px;">                     Más de 130 organizaciones, entre mexicanas e internacionales                 </p>                 <a href='https://www.primeralinea.mx/2026/06/04/exigen-pueblos-del-istmo-de-tehuantepec-la-cancelacion-de-megaproyecto-energetico-promovido-por-la-empresa-helax-istmo-y-el-gobierno-federal/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_fb0104f422d856e0e64c79b21a756c63.setContent(html_db18307e6772ab3994bc65be6bf259d7);
+            
+        
+
+        circle_marker_25b75345b86c5e334b091ad07c021f5e.bindPopup(popup_fb0104f422d856e0e64c79b21a756c63)
+        ;
+
+        
+    
+    
+            circle_marker_25b75345b86c5e334b091ad07c021f5e.bindTooltip(
+                `<div>
+                     Mazahua - Exigen pueblos del Istmo de Tehuantepec la cancelación de megaproyecto energético promovido por la empresa Helax Istmo y el gobierno federal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_0739acd9094739189bc873159f2102f4.addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+        
+    
+            var feature_group_7e54e338e8d366034b54b57e5480521b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_7e54e338e8d366034b54b57e5480521b.addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+        
+    
+            var feature_group_0a9277496e47d56a76bc2403e5e1101b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_7555c7df5efe2f96b46ceb5bc5aa9e51 = L.circleMarker(
+                [17.8141179, -99.609049],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0a9277496e47d56a76bc2403e5e1101b);
+        
+    
+        var popup_f088b930c5873ac08f5b20316cd88d67 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3ee94cfbfbaadf8d1ff0a693b692139c = $(`<div id="html_3ee94cfbfbaadf8d1ff0a693b692139c" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Acepta Carrizalillo convenio regresivo por la renta de sus tierras a Equinox Gold</strong><br>                 <small><strong>📌Lugar:</strong> Eduardo Neri, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 05/06/2026</small><br>                 <p style="font-size:11px;">                     La asamblea de Carrizalillo aprobó el miércoles un convenio regresivo por la renta de sus tierras a la empresa trasnacio...                 </p>                 <a href='https://suracapulco.mx/acepta-carrizalillo-convenio-regresivo-por-la-renta-de-sus-tierras-a-equinox-gold/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_f088b930c5873ac08f5b20316cd88d67.setContent(html_3ee94cfbfbaadf8d1ff0a693b692139c);
+            
+        
+
+        circle_marker_7555c7df5efe2f96b46ceb5bc5aa9e51.bindPopup(popup_f088b930c5873ac08f5b20316cd88d67)
+        ;
+
+        
+    
+    
+            circle_marker_7555c7df5efe2f96b46ceb5bc5aa9e51.bindTooltip(
+                `<div>
+                     Nahuas - Acepta Carrizalillo convenio regresivo por la renta de sus tierras a Equinox Gold
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_67b19f9eba62db16f59cd6279681d3f2 = L.circleMarker(
+                [19.8734565, -102.2941892],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0a9277496e47d56a76bc2403e5e1101b);
+        
+    
+        var popup_2ecf21c3f2b32883dca70f8dad4100d7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7c9298050008b01d1137e61d160b94c4 = $(`<div id="html_7c9298050008b01d1137e61d160b94c4" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Así aterrorizan 60 mercenarios colombianos a los indígenas de Michoacán, en México</strong><br>                 <small><strong>📌Lugar:</strong> Tangancícuaro, Michoacán</small><br>                 <small><strong>👥Pueblo:</strong> Purépecha</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 05/06/2026</small><br>                 <p style="font-size:11px;">                     Un grupo de 60 mercenarios colombianos contratados por el cartel de Jalisco Nueva Generación tiene aterrados                 </p>                 <a href='https://es-us.noticias.yahoo.com/aterrorizan-60-mercenarios-colombianos-ind%C3%ADgenas-020634702.html' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_2ecf21c3f2b32883dca70f8dad4100d7.setContent(html_7c9298050008b01d1137e61d160b94c4);
+            
+        
+
+        circle_marker_67b19f9eba62db16f59cd6279681d3f2.bindPopup(popup_2ecf21c3f2b32883dca70f8dad4100d7)
+        ;
+
+        
+    
+    
+            circle_marker_67b19f9eba62db16f59cd6279681d3f2.bindTooltip(
+                `<div>
+                     Purépecha - Así aterrorizan 60 mercenarios colombianos a los indígenas de Michoacán, en México
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b5614b834bc47064673332050d5dc376 = L.circleMarker(
+                [16.4772101, -98.6435206],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_0a9277496e47d56a76bc2403e5e1101b);
+        
+    
+        var popup_3a4950e1bc5857397ef72564b8feb004 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f16a097d09ec1899b21927457d74e7f4 = $(`<div id="html_f16a097d09ec1899b21927457d74e7f4" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>SCJN condena el asesinato de Sael Silva Cisneros, investigador afromexicano del máximo tribunal</strong><br>                 <small><strong>📌Lugar:</strong> Cuajinicuilapa, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Afromexicano</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 07/06/2026</small><br>                 <p style="font-size:11px;">                     La Suprema Corte lamentó el asesinato de Sael Silva Cisneros, investigador afromexicano                 </p>                 <a href='https://www.infobae.com/mexico/2026/06/07/scjn-condena-el-asesinato-de-sael-silva-cisneros-investigador-afromexicano-del-maximo-tribunal/?outputType=amp-type' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_3a4950e1bc5857397ef72564b8feb004.setContent(html_f16a097d09ec1899b21927457d74e7f4);
+            
+        
+
+        circle_marker_b5614b834bc47064673332050d5dc376.bindPopup(popup_3a4950e1bc5857397ef72564b8feb004)
+        ;
+
+        
+    
+    
+            circle_marker_b5614b834bc47064673332050d5dc376.bindTooltip(
+                `<div>
+                     Afromexicano - SCJN condena el asesinato de Sael Silva Cisneros, investigador afromexicano del máximo tribunal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_0a9277496e47d56a76bc2403e5e1101b.addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+        
+    
+            var feature_group_c8ea8d9413a819b59f84356bcbc96fc7 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_862030b929edfb60ca0a925f10737278 = L.circleMarker(
+                [19.9292412, -97.3934806],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c8ea8d9413a819b59f84356bcbc96fc7);
+        
+    
+        var popup_608e14bb5a35a070238066c192deb9f1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e135e1c73900362dc835a62ab69179ae = $(`<div id="html_e135e1c73900362dc835a62ab69179ae" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Congreso de Puebla espera notificación de la SCJN para definir límites territoriales entre Hueyapan y Atempan</strong><br>                 <small><strong>📌Lugar:</strong> Hueyapan, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 05/06/2026</small><br>                 <p style="font-size:11px;">                     El presidente del Congreso de Puebla, Pável Gaspar Ramírez, dio a conocer que para definir los límites territoriales                 </p>                 <a href='https://www.angulo7.com.mx/2026/politica/congreso-de-puebla-espera-notificacion-de-la-scjn-para-definir-limites-territoriales-entre-hueyapan-y-atempan/699268/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_608e14bb5a35a070238066c192deb9f1.setContent(html_e135e1c73900362dc835a62ab69179ae);
+            
+        
+
+        circle_marker_862030b929edfb60ca0a925f10737278.bindPopup(popup_608e14bb5a35a070238066c192deb9f1)
+        ;
+
+        
+    
+    
+            circle_marker_862030b929edfb60ca0a925f10737278.bindTooltip(
+                `<div>
+                     Nahuas - Congreso de Puebla espera notificación de la SCJN para definir límites territoriales entre Hueyapan y Atempan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3fdfc7cfeb1f6b92e138a56f104a627d = L.circleMarker(
+                [26.2993869, -100.8025046],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c8ea8d9413a819b59f84356bcbc96fc7);
+        
+    
+        var popup_daf97976ae63df2f08c0423d6f68b29b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4d416d3d83eb7fdc2ddb1a1a7a77fdc9 = $(`<div id="html_4d416d3d83eb7fdc2ddb1a1a7a77fdc9" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Familias indígenas denuncian presunto despojo de tierras en Mina, Nuevo León; acusan a empresario</strong><br>                 <small><strong>📌Lugar:</strong> Mina, Nuevo León</small><br>                 <small><strong>👥Pueblo:</strong> Huasteco</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 05/06/2026</small><br>                 <p style="font-size:11px;">                     Alrededor de 200 familias indígenas de la comunidad Nueva Huasteca                 </p>                 <a href='https://www.telediario.mx/policia/despojo-mina-nuevo-leon-familias-indigenas-presentan-80-denuncias' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_daf97976ae63df2f08c0423d6f68b29b.setContent(html_4d416d3d83eb7fdc2ddb1a1a7a77fdc9);
+            
+        
+
+        circle_marker_3fdfc7cfeb1f6b92e138a56f104a627d.bindPopup(popup_daf97976ae63df2f08c0423d6f68b29b)
+        ;
+
+        
+    
+    
+            circle_marker_3fdfc7cfeb1f6b92e138a56f104a627d.bindTooltip(
+                `<div>
+                     Huasteco - Familias indígenas denuncian presunto despojo de tierras en Mina, Nuevo León; acusan a empresario
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e326feba646bab57830e6fa0d244bb46 = L.circleMarker(
+                [18.9270336, -98.6178234],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c8ea8d9413a819b59f84356bcbc96fc7);
+        
+    
+        var popup_c3c82b4c1bea1bf95c55826d9f462814 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b85c3a8c50e9d06be7f5cabc8e603ec3 = $(`<div id="html_b85c3a8c50e9d06be7f5cabc8e603ec3" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Alpanocan informará sobre avances territoriales en canales oficiales</strong><br>                 <small><strong>📌Lugar:</strong> Tochimilco, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 05/06/2026</small><br>                 <p style="font-size:11px;">                     Autoridades auxiliares de expresaron mediante un comunicado que difundirán públicamente                 </p>                 <a href='https://www.e-consulta.com/nota/2026-06-03/municipios/alpanocan-informara-sobre-avances-territoriales-en-canales-oficiales' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_c3c82b4c1bea1bf95c55826d9f462814.setContent(html_b85c3a8c50e9d06be7f5cabc8e603ec3);
+            
+        
+
+        circle_marker_e326feba646bab57830e6fa0d244bb46.bindPopup(popup_c3c82b4c1bea1bf95c55826d9f462814)
+        ;
+
+        
+    
+    
+            circle_marker_e326feba646bab57830e6fa0d244bb46.bindTooltip(
+                `<div>
+                     Nahuas - Alpanocan informará sobre avances territoriales en canales oficiales
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_c8ea8d9413a819b59f84356bcbc96fc7.addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+        
+    
+            var layer_control_7bf2b9fbab32fb73f2af1c327f286925_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_69b9aa8ef016890a91adb7cc075ba601,
+                },
+                overlays :  {
+                    "Electoral" : feature_group_a09f95689f571f4a83cd96c645f9b854,
+                    "Social" : feature_group_a99cbfc81dcea48cb154101a5356cebf,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_c8fb7b828dbb2373b56b33c88ad0d718,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_516bdf3ce3bdae55879f8ae3ed64edf9,
+                    "Religioso" : feature_group_8373a61b59fc60db9a9338b1697170f4,
+                    "Medioambiental" : feature_group_0739acd9094739189bc873159f2102f4,
+                    "Pol\u00edtico" : feature_group_7e54e338e8d366034b54b57e5480521b,
+                    "Crimen organizado" : feature_group_0a9277496e47d56a76bc2403e5e1101b,
+                    "Agrario" : feature_group_c8ea8d9413a819b59f84356bcbc96fc7,
+                },
+            };
+            let layer_control_7bf2b9fbab32fb73f2af1c327f286925 = L.control.layers(
+                layer_control_7bf2b9fbab32fb73f2af1c327f286925_layers.base_layers,
+                layer_control_7bf2b9fbab32fb73f2af1c327f286925_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_5d2865c5d1d90ccb971e3b7ed20bbd65);
+
+        
+    
+            map_5d2865c5d1d90ccb971e3b7ed20bbd65.fitBounds(
+                [[16.5716082, -97.1035414], [19.9292412, -97.3934806], [18.7257298, -87.7072263], [17.8141179, -99.609049], [17.4748351, -98.8411081], [26.2993869, -100.8025046], [16.6442103, -94.928635], [19.8734565, -102.2941892], [18.9270336, -98.6178234], [20.237879, -98.1168017], [16.9717161, -92.5192124], [16.4772101, -98.6435206], [31.7692821, -106.5173088]],
+                {}
+            );
+        
+</script>
+</html>
